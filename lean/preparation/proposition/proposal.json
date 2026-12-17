@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$ and $0\\le k\\le n$, prove that identity, reversal, complement, and reverse-complement restrict to bijections from $S'_{n,k}(312)$ to $S'_{n,k}(312)$, $S'_{n,k}(213)$, $S'_{n,k}(132)$, and $S'_{n,k}(231)$, respectively.",
+      "id": "domain-and-family-equivalences",
+      "lean_fragment": "  ∀ n k : ℕ, 1 ≤ n → k ≤ n → ∀ τ : WirdanePattern,\n    ∃ e : ↥(wirdaneCumulativeFamily .p312 n k) ≃ ↥(wirdaneCumulativeFamily τ n k),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Avoidance means that no triple at increasing positions has relative ranks $\\tau$.",
+      "id": "pattern-avoidance",
+      "lean_fragment": "def wirdaneCumulativeFamily (τ : WirdanePattern) (n k : ℕ) : Set (Equiv.Perm (Fin n)) :=\n  fun π =>\n    (∀ i j l : Fin n, i < j → j < l → ¬ wirdaneOccurs τ (π i) (π j) (π l)) ∧\n      wirdaneReferenceWithin τ k π",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $312$ and $132$, the maximum and minimum, respectively, must be at a position at most $k+1$.",
+      "id": "312-maximum-from-left",
+      "lean_fragment": "  | .p312 => ∀ i : Fin n, (π i).val + 1 = n → i.val ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $213$ and $231$, the maximum and minimum, respectively, must be at a position at least $n-k$.",
+      "id": "213-maximum-from-right",
+      "lean_fragment": "  | .p213 => ∀ i : Fin n, (π i).val + 1 = n → n - 1 - i.val ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $312$ and $132$, the maximum and minimum, respectively, must be at a position at most $k+1$.",
+      "id": "132-minimum-from-left",
+      "lean_fragment": "  | .p132 => ∀ i : Fin n, (π i).val = 0 → i.val ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $213$ and $231$, the maximum and minimum, respectively, must be at a position at least $n-k$.",
+      "id": "231-minimum-from-right",
+      "lean_fragment": "  | .p231 => ∀ i : Fin n, (π i).val = 0 → n - 1 - i.val ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le i\\le n$, reversal is $R(\\pi)_i=\\pi_{n+1-i}$ and complement is $C(\\pi)_i=n+1-\\pi_i$. Reverse-complement is $C\\circ R$.",
+      "id": "prescribed-symmetries",
+      "lean_fragment": "def wirdaneSymmetry {n : ℕ} (τ : WirdanePattern) (π : Equiv.Perm (Fin n)) :\n    Equiv.Perm (Fin n) :=\n  match τ with\n  | .p312 => π\n  | .p213 => Fin.revPerm.trans π\n  | .p132 => π.trans Fin.revPerm\n  | .p231 => (Fin.revPerm.trans π).trans Fin.revPerm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The statistic $\\operatorname{st}_{\\tau}$ counts inversions for $312$ and $231$ and coinversions for $213$ and $132$. An inversion is a pair $a<b$ with $\\pi_a>\\pi_b$, and a coinversion is a pair $a<b$ with $\\pi_a<\\pi_b$.",
+      "id": "selected-statistics",
+      "lean_fragment": "noncomputable def wirdaneInv {n : ℕ} (π : Equiv.Perm (Fin n)) : ℕ :=\n  (Finset.univ.filter fun ij : Fin n × Fin n => ij.1 < ij.2 ∧ π ij.2 < π ij.1).card\n\nnoncomputable def wirdaneSelectedStatistic {n : ℕ} (τ : WirdanePattern)\n    (π : Equiv.Perm (Fin n)) : ℕ :=\n  match τ with\n  | .p312 | .p231 => wirdaneInv π\n  | .p213 | .p132 => n.choose 2 - wirdaneInv π",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each map $f_\\tau$ with target pattern $\\tau$, prove that\n\n$$\n\\operatorname{st}_{\\tau}(f_\\tau(\\pi))=\\operatorname{inv}(\\pi)\n\\qquad(\\pi\\in S'_{n,k}(312)).\n$$",
+      "id": "pointwise-statistic-preservation",
+      "lean_fragment": "      ∀ π : ↥(wirdaneCumulativeFamily .p312 n k),\n        (e π).val = wirdaneSymmetry τ π.val ∧\n          wirdaneSelectedStatistic τ (e π).val = wirdaneInv π.val",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fe18bf75d7b0017d65277255512f8ff069a1c224",
+  "reading": {
+    "en": {
+      "contribution": "The import statement makes the four maps explicit and asks for Lean equivalences that preserve the chosen statistic at each permutation. The import notes derive the maps from position reversal and value complement. Each operation exchanges inversions and coinversions, and their composition preserves inversions. Together with the source’s inversion formula for the 312 family, these bijections give the four generating sums.",
+      "credit": "Wirdane Youssouf is the sole author of the cited arXiv announcement. Definition 3.1 gives the cumulative families, Theorem 3.5 specifies the inversion and coinversion weights, and Section 9 asks for the bijective proof. The announcement lists Youssouf’s Article III as in preparation and points to it for the symmetries.",
+      "motivation": "Wirdane Youssouf asked for a bijective proof of why four families of pattern-avoiding permutations give the same q-Catalan triangle when each family is counted with its selected statistic. A bijection explains the equality permutation by permutation at every position bound.",
+      "statement": "For every integer $n\\ge 1$ and $0\\le k\\le n$, prove that identity, reversal, complement, and reverse-complement restrict to bijections from $S'_{n,k}(312)$ to $S'_{n,k}(312)$, $S'_{n,k}(213)$, $S'_{n,k}(132)$, and $S'_{n,k}(231)$, respectively. For each map $f_\\tau$ with target pattern $\\tau$, prove that\n\n$$\n\\operatorname{st}_{\\tau}(f_\\tau(\\pi))=\\operatorname{inv}(\\pi)\n\\qquad(\\pi\\in S'_{n,k}(312)).\n$$",
+      "title": "Explicit bijections for Wirdane’s Catalan permutation families"
+    },
+    "zh": {
+      "contribution": "本次导入明确给出四种映射，要求在 Lean 中建立累积排列集合之间的双射，并逐个验证排列的指定统计量。导入说明从反序和补值推导出这些映射。两种操作各自交换逆序对与非逆序对，复合后保持逆序对数。结合原文对 312 避免排列的逆序生成式，这些双射给出四类排列的生成和式。",
+      "credit": "Wirdane Youssouf 是所引 arXiv 预告论文的唯一作者。定义 3.1 给出累积排列集合，定理 3.5 指定逆序对或非逆序对作为权重，第 9 节提出给出双射证明的问题。该版本将对称变换的论证指向 Youssouf 的第三篇续文，并将该文列为撰写中。",
+      "motivation": "Wirdane Youssouf 在论文中提出，能否用双射解释为什么四类模式避免排列各自按指定统计量计数后，会得到同一个 q-Catalan 三角形。对每个位置上界，双射都给出逐个排列的对应。",
+      "statement": "证明对任意整数 $n\\ge 1$ 和 $0\\le k\\le n$，恒等映射、反序、补值、反序后补值分别限制为从 $S'_{n,k}(312)$ 到 $S'_{n,k}(312)$、$S'_{n,k}(213)$、$S'_{n,k}(132)$、$S'_{n,k}(231)$ 的双射。对每个目标模式为 $\\tau$ 的映射 $f_\\tau$，证明\n\n$$\n\\operatorname{st}_{\\tau}(f_\\tau(\\pi))=\\operatorname{inv}(\\pi)\n\\qquad(\\pi\\in S'_{n,k}(312)).\n$$",
+      "title": "Wirdane 的 Catalan 排列集合之间的显式双射"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-212659-4A30-WirdaneCatalanPermutationBijections",
+  "review_scope": {
+    "boundary_cases": "At k = 0 the left bounds force the first position and the right bounds force the last position. At k = n - 1 and k = n each bound is automatic, so the cumulative family is the full avoidance class. In the source’s exact-position table the j = n stratum has no legal position, so its contribution to the cumulative union is empty. At n = 1 all four maps act on the unique permutation with statistic zero, and avoidance is automatic for n below three.",
+    "correspondence": {
+      "conclusion": "At each admissible n and k the identity, position reversal, value complement and their composition induce bijections from the 312 family to the 312, 213, 132 and 231 families in that order. On every source permutation the statistic selected for the image equals the source inversion count. Reindexing the finite weighted sums transfers the 312 formula of Theorem 3.3 to every case of Equation (7). https://arxiv.org/html/2605.14682v1#S3.E7",
+      "correspondence": "Adding one to a Fin n value or index recovers the paper’s one-based notation. The Lean bounds i.val ≤ k and n - 1 - i.val ≤ k become one-based position at most k + 1 and at least n - k. The target uses a subtype equivalence with a specified underlying forward map and an equality of statistics at every member. Equiv.trans applies its first equivalence and then its second, so Fin.revPerm before the permutation reverses positions and Fin.revPerm after it complements values.",
+      "definitions": "The families consist of permutations avoiding the specified relative-order pattern on increasing triples, with the unique reference extremum within k positions of the appropriate end. Definition 3.1 gives maximum from the left for 312, maximum from the right for 213, minimum from the left for 132, and minimum from the right for 231. Theorem 3.5 assigns inversions to 312 and 231 and coinversions to 213 and 132. Coinversions count the increasing pairs and equal the binomial number of pairs minus the number of inversions. https://arxiv.org/html/2605.14682v1#S3.Thmtheorem1",
+      "hypotheses": "The size n is a positive integer, the cumulative bound k is any integer from zero through n, and the target pattern ranges over 312, 213, 132 and 231. The permutations are bijections of the entire size-n ordered set.",
+      "reviewer": "site-review-oQCQSCqPybOcdI8yuq4d-DJs4Jqne7CRkiD7Y7Nb9XA",
+      "scope": "This review covers problem 4A30 revision 1 and the four q-refinement cases of Theorem 3.5. Section 9 identifies the task as an open problem in v1 and points to Article III for the advertised proof. The frozen target specifies witness maps worked out in the local import notes. Those notes give a written derivation, and the question’s other Section 9 items have their own statements. https://arxiv.org/html/2605.14682v1#S9.I1.i2",
+      "source_statement": "Wirdane Youssouf, Combinatorial Study of the q-Catalan Triangle and Its Generalizations, arXiv:2605.14682v1, 14 May 2026. Section 9 item (2), p. 9, asks for a bijective proof of Theorem 3.5. On p. 4, Theorem 3.5 and Equation (7) give the common q-Catalan generating polynomial for the four selected statistics. Definition 3.1 on p. 3 specifies the cumulative families. https://arxiv.org/html/2605.14682v1#S9.I1.i2"
+    },
+    "dependencies": "The frozen Lean file uses Mathlib’s Fin.revPerm, permutation and finite-type definitions, and Nat.choose. Theorem 3.3 supplies the generating sum for the 312 family used to deduce Equation (7) from the bijections. The proof of the witness maps is written in Section 2 of the local import notes, ../wirdane-remaining/SCOPES.md. The source’s bibliography gives the advertised continuation as in preparation. https://arxiv.org/html/2605.14682v1#bib.bib13",
+    "domains": "Every natural n with 1 ≤ n, every natural k with k ≤ n, and every constructor of WirdanePattern. The source and target carriers are subtypes of all permutations of Fin n, and the pointwise property ranges over every source subtype member. The source generating sums are polynomials in the indeterminate q. The bijections identify the exponents themselves, giving a polynomial equality without choosing any numerical value of q.",
+    "nonvacuity": "The decreasing permutation is a 312-avoider with the maximum first, so it belongs to the source for every admissible k. Its four images are decreasing, increasing, increasing and decreasing, respectively, and inhabit the corresponding target families for every admissible k. At n = 2 and k = 1, both permutations occur and the two weights have different exponents.",
+    "preparer": "site-publication-fe18bf75d7b0017d65277255512f8ff069a1c224",
+    "reviewer": "site-review-oQCQSCqPybOcdI8yuq4d-DJs4Jqne7CRkiD7Y7Nb9XA",
+    "source_sha256": "efd82d2c67ed9c7d61e9600bd698f0caadcac5f76fec14fae6693302df24de51",
+    "target_digest": "dbb64b51dd9e1df9ec7a6ecf6cfa456c3970c786bc720e4589f56a8ff4f567ee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wirdane Youssouf"
+    ],
+    "locator": "Section 3, Theorem 3.5, p. 4, and Section 9, item (2), p. 9.",
+    "path": "README.md",
+    "prior_credit": "Wirdane Youssouf defined the cumulative families, stated the statistic classification in Theorem 3.5, and requested a bijective proof in Section 9. Version 1 points to [13] for the symmetries and lists that follow-up as in preparation.",
+    "revision": "fe18bf75d7b0017d65277255512f8ff069a1c224",
+    "sha256": "efd82d2c67ed9c7d61e9600bd698f0caadcac5f76fec14fae6693302df24de51"
+  },
+  "source_digest": "efd82d2c67ed9c7d61e9600bd698f0caadcac5f76fec14fae6693302df24de51",
+  "sources": {
+    "README.md": {
+      "sha256": "efd82d2c67ed9c7d61e9600bd698f0caadcac5f76fec14fae6693302df24de51"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fin.Rev\nimport Mathlib.Data.Fintype.Perm\nimport Mathlib.Data.Nat.Choose.Basic\n\ninductive WirdanePattern where\n  | p312\n  | p213\n  | p132\n  | p231\n\ndef wirdaneOccurs {n : ℕ} (τ : WirdanePattern) (a b c : Fin n) : Prop :=\n  match τ with\n  | .p312 => b < c ∧ c < a\n  | .p213 => b < a ∧ a < c\n  | .p132 => a < c ∧ c < b\n  | .p231 => c < a ∧ a < b\n\n/-- The bound counts positions before the chosen extremum from the side in Definition 3.1. -/\ndef wirdaneReferenceWithin {n : ℕ} (τ : WirdanePattern) (k : ℕ)\n    (π : Equiv.Perm (Fin n)) : Prop :=\n  match τ with\n  | .p312 => ∀ i : Fin n, (π i).val + 1 = n → i.val ≤ k\n  | .p213 => ∀ i : Fin n, (π i).val + 1 = n → n - 1 - i.val ≤ k\n  | .p132 => ∀ i : Fin n, (π i).val = 0 → i.val ≤ k\n  | .p231 => ∀ i : Fin n, (π i).val = 0 → n - 1 - i.val ≤ k\n\ndef wirdaneCumulativeFamily (τ : WirdanePattern) (n k : ℕ) : Set (Equiv.Perm (Fin n)) :=\n  fun π =>\n    (∀ i j l : Fin n, i < j → j < l → ¬ wirdaneOccurs τ (π i) (π j) (π l)) ∧\n      wirdaneReferenceWithin τ k π\n\nnoncomputable def wirdaneInv {n : ℕ} (π : Equiv.Perm (Fin n)) : ℕ :=\n  (Finset.univ.filter fun ij : Fin n × Fin n => ij.1 < ij.2 ∧ π ij.2 < π ij.1).card\n\nnoncomputable def wirdaneSelectedStatistic {n : ℕ} (τ : WirdanePattern)\n    (π : Equiv.Perm (Fin n)) : ℕ :=\n  match τ with\n  | .p312 | .p231 => wirdaneInv π\n  | .p213 | .p132 => n.choose 2 - wirdaneInv π\n\n/-- The identity, position reversal, value complement, and reverse-complement. -/\ndef wirdaneSymmetry {n : ℕ} (τ : WirdanePattern) (π : Equiv.Perm (Fin n)) :\n    Equiv.Perm (Fin n) :=\n  match τ with\n  | .p312 => π\n  | .p213 => Fin.revPerm.trans π\n  | .p132 => π.trans Fin.revPerm\n  | .p231 => (Fin.revPerm.trans π).trans Fin.revPerm\n\n/-- The explicit statistic-preserving bijections asked for in Section 9, item (2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 1 ≤ n → k ≤ n → ∀ τ : WirdanePattern,\n    ∃ e : ↥(wirdaneCumulativeFamily .p312 n k) ≃ ↥(wirdaneCumulativeFamily τ n k),\n      ∀ π : ↥(wirdaneCumulativeFamily .p312 n k),\n        (e π).val = wirdaneSymmetry τ π.val ∧\n          wirdaneSelectedStatistic τ (e π).val = wirdaneInv π.val\n",
+    "state": "preparing",
+    "target_digest": "dbb64b51dd9e1df9ec7a6ecf6cfa456c3970c786bc720e4589f56a8ff4f567ee"
+  },
+  "target_id": "proposition"
+}
