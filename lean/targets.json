@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "dbb64b51dd9e1df9ec7a6ecf6cfa456c3970c786bc720e4589f56a8ff4f567ee",
-      "source": {
-        "revision": "fe18bf75d7b0017d65277255512f8ff069a1c224",
-        "path": "README.md",
-        "sha256": "efd82d2c67ed9c7d61e9600bd698f0caadcac5f76fec14fae6693302df24de51",
-        "authors": [
-          "Wirdane Youssouf"
-        ],
-        "locator": "Section 3, Theorem 3.5, p. 4, and Section 9, item (2), p. 9.",
-        "prior_credit": "Wirdane Youssouf defined the cumulative families, stated the statistic classification in Theorem 3.5, and requested a bijective proof in Section 9. Version 1 points to [13] for the symmetries and lists that follow-up as in preparation."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $n\\ge 1$ and $0\\le k\\le n$, prove that identity, reversal, complement, and reverse-complement restrict to bijections from $S'_{n,k}(312)$ to $S'_{n,k}(312)$, $S'_{n,k}(213)$, $S'_{n,k}(132)$, and $S'_{n,k}(231)$, respectively. For each map $f_\\tau$ with target pattern $\\tau$, prove that\n\n$$\n\\operatorname{st}_{\\tau}(f_\\tau(\\pi))=\\operatorname{inv}(\\pi)\n\\qquad(\\pi\\in S'_{n,k}(312)).\n$$",
@@ -35,7 +23,43 @@
           "title": "Wirdane 的 Catalan 排列集合之间的显式双射",
           "value": "将指定的排列对称变换形式化为同一累积指标下的双射，并证明其保留定理 3.5 指定的统计量。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At k = 0 the left bounds force the first position and the right bounds force the last position. At k = n - 1 and k = n each bound is automatic, so the cumulative family is the full avoidance class. In the source’s exact-position table the j = n stratum has no legal position, so its contribution to the cumulative union is empty. At n = 1 all four maps act on the unique permutation with statistic zero, and avoidance is automatic for n below three.",
+        "correspondence": {
+          "conclusion": "At each admissible n and k the identity, position reversal, value complement and their composition induce bijections from the 312 family to the 312, 213, 132 and 231 families in that order. On every source permutation the statistic selected for the image equals the source inversion count. Reindexing the finite weighted sums transfers the 312 formula of Theorem 3.3 to every case of Equation (7). https://arxiv.org/html/2605.14682v1#S3.E7",
+          "correspondence": "Adding one to a Fin n value or index recovers the paper’s one-based notation. The Lean bounds i.val ≤ k and n - 1 - i.val ≤ k become one-based position at most k + 1 and at least n - k. The target uses a subtype equivalence with a specified underlying forward map and an equality of statistics at every member. Equiv.trans applies its first equivalence and then its second, so Fin.revPerm before the permutation reverses positions and Fin.revPerm after it complements values.",
+          "definitions": "The families consist of permutations avoiding the specified relative-order pattern on increasing triples, with the unique reference extremum within k positions of the appropriate end. Definition 3.1 gives maximum from the left for 312, maximum from the right for 213, minimum from the left for 132, and minimum from the right for 231. Theorem 3.5 assigns inversions to 312 and 231 and coinversions to 213 and 132. Coinversions count the increasing pairs and equal the binomial number of pairs minus the number of inversions. https://arxiv.org/html/2605.14682v1#S3.Thmtheorem1",
+          "hypotheses": "The size n is a positive integer, the cumulative bound k is any integer from zero through n, and the target pattern ranges over 312, 213, 132 and 231. The permutations are bijections of the entire size-n ordered set.",
+          "reviewer": "site-review-oQCQSCqPybOcdI8yuq4d-DJs4Jqne7CRkiD7Y7Nb9XA",
+          "scope": "This review covers problem 4A30 revision 1 and the four q-refinement cases of Theorem 3.5. Section 9 identifies the task as an open problem in v1 and points to Article III for the advertised proof. The frozen target specifies witness maps worked out in the local import notes. Those notes give a written derivation, and the question’s other Section 9 items have their own statements. https://arxiv.org/html/2605.14682v1#S9.I1.i2",
+          "source_statement": "Wirdane Youssouf, Combinatorial Study of the q-Catalan Triangle and Its Generalizations, arXiv:2605.14682v1, 14 May 2026. Section 9 item (2), p. 9, asks for a bijective proof of Theorem 3.5. On p. 4, Theorem 3.5 and Equation (7) give the common q-Catalan generating polynomial for the four selected statistics. Definition 3.1 on p. 3 specifies the cumulative families. https://arxiv.org/html/2605.14682v1#S9.I1.i2"
+        },
+        "dependencies": "The frozen Lean file uses Mathlib’s Fin.revPerm, permutation and finite-type definitions, and Nat.choose. Theorem 3.3 supplies the generating sum for the 312 family used to deduce Equation (7) from the bijections. The proof of the witness maps is written in Section 2 of the local import notes, ../wirdane-remaining/SCOPES.md. The source’s bibliography gives the advertised continuation as in preparation. https://arxiv.org/html/2605.14682v1#bib.bib13",
+        "domains": "Every natural n with 1 ≤ n, every natural k with k ≤ n, and every constructor of WirdanePattern. The source and target carriers are subtypes of all permutations of Fin n, and the pointwise property ranges over every source subtype member. The source generating sums are polynomials in the indeterminate q. The bijections identify the exponents themselves, giving a polynomial equality without choosing any numerical value of q.",
+        "evidence": {
+          "audit_sha256": "d29353745374a9631271aedd1a8a2e074a44259bca881ec7e6e3805b95a9d071",
+          "owner_pull_request": 1,
+          "proposal_sha256": "40833e7d2e08afd65b8402594a472c9900f30b7b015ba28e727dc8d44ce74f3e"
+        },
+        "nonvacuity": "The decreasing permutation is a 312-avoider with the maximum first, so it belongs to the source for every admissible k. Its four images are decreasing, increasing, increasing and decreasing, respectively, and inhabit the corresponding target families for every admissible k. At n = 2 and k = 1, both permutations occur and the two weights have different exponents.",
+        "preparer": "site-publication-fe18bf75d7b0017d65277255512f8ff069a1c224",
+        "reviewer": "site-review-oQCQSCqPybOcdI8yuq4d-DJs4Jqne7CRkiD7Y7Nb9XA",
+        "source_sha256": "efd82d2c67ed9c7d61e9600bd698f0caadcac5f76fec14fae6693302df24de51",
+        "target_digest": "dbb64b51dd9e1df9ec7a6ecf6cfa456c3970c786bc720e4589f56a8ff4f567ee"
+      },
+      "source": {
+        "authors": [
+          "Wirdane Youssouf"
+        ],
+        "locator": "Section 3, Theorem 3.5, p. 4, and Section 9, item (2), p. 9.",
+        "path": "README.md",
+        "prior_credit": "Wirdane Youssouf defined the cumulative families, stated the statistic classification in Theorem 3.5, and requested a bijective proof in Section 9. Version 1 points to [13] for the symmetries and lists that follow-up as in preparation.",
+        "revision": "fe18bf75d7b0017d65277255512f8ff069a1c224",
+        "sha256": "efd82d2c67ed9c7d61e9600bd698f0caadcac5f76fec14fae6693302df24de51"
+      },
+      "state": "ready",
+      "target_digest": "dbb64b51dd9e1df9ec7a6ecf6cfa456c3970c786bc720e4589f56a8ff4f567ee"
     }
   }
 }
